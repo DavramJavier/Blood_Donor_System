@@ -26,7 +26,69 @@ if (isset($_SESSION["user_id"])) {
 
     <title>Login - BloodLink</title>
 
- 
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+<div class="auth-container">
+
+    <div class="auth-card">
+
+        <h1>BloodLink</h1>
+
+        <p class="subtitle">
+            Blood Donor Management System
+        </p>
+
+        <?php if (isset($_GET["registered"])): ?>
+
+            <div class="success-message">
+                Registration successful! You can now log in.
+            </div>
+
+        <?php endif; ?>
+
+        <?php if (isset($_GET["error"])): ?>
+
+            <div class="error-message">
+                Invalid email or password.
+            </div>
+
+        <?php endif; ?>
+
+        <form action="login.php" method="POST">
+
+            <div class="input-group">
+
+                <label for="email">
+                    Email Address
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    required
+                >
+
+            </div>
+
+            <div class="input-group">
+
+                <label for="password">
+                    Password
+                </label>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    required
+                >
 
             </div>
 
